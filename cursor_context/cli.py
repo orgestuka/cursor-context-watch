@@ -307,12 +307,20 @@ def _display_added_ignores(custom_ignores):
 # ---- menu helpers ----
 def _prompt_project_path(default: Optional[Path] = None) -> Optional[Path]:
     default_str = str(default or Path.cwd())
-    path_str = click.prompt("Project folder (drag-drop path or type)", default=default_str, show_default=True)
+    raw = click.prompt("Project folder (drag-drop path or type)", default=default_str, show_default=True)
+    path_str = _clean_path_input(raw)
     path = Path(path_str).expanduser()
     if not path.exists():
         click.echo(f"{Fore.RED}❌ Path does not exist: {path}{Style.RESET_ALL}")
         return None
     return path
+
+
+def _clean_path_input(raw: str) -> str:
+    text = raw.strip()
+    if (text.startswith('"') and text.endswith('"')) or (text.startswith("'") and text.endswith("'")):
+        text = text[1:-1]
+    return text
 
 
 def _menu_init():
