@@ -2,10 +2,17 @@ from setuptools import setup, find_packages
 
 setup(
     name="twiggy",
-    version="1.0.0",
+    version="1.0.1",
     description="CLI tool to generate real-time directory structure for Cursor AI",
     author="Maze",
     packages=find_packages(),
+    include_package_data=True,
+    package_data={
+        "cursor_context": [
+            "templates/*.template",
+            "templates/*.mdc.template",
+        ],
+    },
     install_requires=[
         "click>=8.0.0",
         "watchdog>=3.0.0",
